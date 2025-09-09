@@ -1,5 +1,5 @@
 import express from "express";
-import { env } from "./config";
+import { env } from "./Config/config";
 import connectDB from "./database";
 import cors from "cors";
 import morgan from "morgan";
