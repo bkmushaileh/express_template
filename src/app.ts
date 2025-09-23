@@ -1,6 +1,6 @@
 import express from "express";
 import { env } from "./Config/config";
-import connectDB from "./database";
+import connectDB from "./Config/database";
 import cors from "cors";
 import morgan from "morgan";
 import { errorHandler } from "./Middleware/errorHandler";
@@ -11,7 +11,7 @@ connectDB();
 
 const app = express();
 
-app.use("/media", express.static(path.join(__dirname, "../media")));
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json());

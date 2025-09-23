@@ -1,3 +1,6 @@
+{
+  /*This is reusable global error handler 🌏*/
+}
 import { Request, Response, NextFunction } from "express";
 
 export const errorHandler = (
@@ -7,7 +10,7 @@ export const errorHandler = (
   next: NextFunction
 ) => {
   console.error("🔥 Error caught by middleware:", err);
-  res.status(err.status || 500).json({
+  return res.status(err.status || 500).json({
     message: err.message || "Something went wrong. Please try again later.",
   });
 };

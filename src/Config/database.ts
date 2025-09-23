@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
-import { env } from "./Config/config";
+import { env } from "./config";
 
 dotenv.config();
 

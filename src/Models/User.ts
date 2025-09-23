@@ -3,6 +3,7 @@ import { HydratedDocument, InferSchemaType, model, Schema } from "mongoose";
 const userSchema = new Schema({
   email: { type: String },
   password: { type: String },
+  image: { type: String },
 });
 
 const User = model("User", userSchema);

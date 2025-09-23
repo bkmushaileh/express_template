@@ -1,8 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { env } from "../Config/config";
-import { serverError } from "../Middleware/serverError";
-import User from "../Data/User";
+import User from "../Models/User";
 
 export const authorization = async (
   req: Request,
@@ -20,7 +19,7 @@ export const authorization = async (
       return res.status(401).json({ message: "Invalid auth format" });
     }
     try {
-      const decodeToken: any = jwt.verify(token, env.JWT_Secret!);
+      const decodeToken: any = jwt.verify(token, env.JWT_SECRET!);
       const { _id } = decodeToken;
       const user = await User.findById(_id);
       if (!user) {
@@ -31,8 +30,11 @@ export const authorization = async (
     } catch (err) {
       res.status(401).json({ message: "Invalid or expired token" });
     }
-  } catch (error) {
-    console.log(error);
-    next(serverError);
+  } catch (err) {
+    console.error("Auth error:", err);
+    return next({
+      status: 500,
+      message: "Something went wrong during authorization",
+    });
   }
 };
